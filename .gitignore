@@ -1,0 +1,55 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node & Frontend Build
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Secrets & Environment
+.env
+.env.local
+*.db
+
+# Datasets, Model Weights, Media & Generated Binaries (Keep repo < 10 MB)
+uploads/
+outputs/
+data/
+weights/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.mp4
+*.avi
+*.mov
+*.tif
+*.tiff
+*.zip
+*.tar.gz
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+dist/
+.env*
+!.env.example
+*.zip
+*.pt
+*.onnx
+*.mp4
+*.db
+*.sqlite3
+uploads/
