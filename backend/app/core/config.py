@@ -1,7 +1,10 @@
+import os
 from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ON_VERCEL = bool(os.environ.get("VERCEL"))
 
 
 class Settings(BaseSettings):
@@ -11,9 +14,9 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
 
     # Never hardcode production credentials; override via .env
-    database_url: str = "sqlite:///./disaster_dev.db"
-    upload_dir: Path = Path("./uploads")
-    output_dir: Path = Path("./outputs")
+    database_url: str = "sqlite:////tmp/disaster_dev.db" if _ON_VERCEL else "sqlite:///./disaster_dev.db"
+    upload_dir: Path = Path("/tmp/uploads") if _ON_VERCEL else Path("./uploads")
+    output_dir: Path = Path("/tmp/outputs") if _ON_VERCEL else Path("./outputs")
 
     openai_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
