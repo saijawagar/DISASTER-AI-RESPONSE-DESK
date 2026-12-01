@@ -1,9 +1,20 @@
 import axios from 'axios';
 
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
+
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: API_BASE,
   timeout: 180_000,
 });
+
+export const exportGeojsonUrl = (incidentId: string) =>
+  `${API_BASE}/incidents/${incidentId}/export/geojson`;
+
+export const exportCsvUrl = (incidentId: string) =>
+  `${API_BASE}/incidents/${incidentId}/export/csv`;
+
+export const annotatedVideoUrl = (assetId: string) =>
+  `${API_BASE}/assets/${assetId}/annotated-video`;
 
 export interface Incident {
   id: string;

@@ -29,7 +29,10 @@ import {
 import {
   analyzeAsset,
   analyzeImpact,
+  annotatedVideoUrl,
   createIncident,
+  exportCsvUrl,
+  exportGeojsonUrl,
   getHealth,
   getIncidentGeojson,
   importLayer,
@@ -455,10 +458,10 @@ export function App() {
           </button>
           {selectedId && (
             <>
-              <a className="btn ghost" href={`/api/v1/incidents/${selectedId}/export/geojson`} download>
+              <a className="btn ghost" href={exportGeojsonUrl(selectedId)} download>
                 <Download size={14} /> GeoJSON
               </a>
-              <a className="btn ghost" href={`/api/v1/incidents/${selectedId}/export/csv`} download>
+              <a className="btn ghost" href={exportCsvUrl(selectedId)} download>
                 <Download size={14} /> CSV
               </a>
             </>
@@ -596,7 +599,7 @@ export function App() {
             {view === 'Video' && (
               <div className="video-wrap">
                 {annotatedAsset ? (
-                  <video ref={videoRef} controls src={`/api/v1/assets/${annotatedAsset.id}/annotated-video`} />
+                  <video ref={videoRef} controls src={annotatedVideoUrl(annotatedAsset.id)} />
                 ) : (
                   <div className="empty-box">
                     <FileVideo size={24} />
